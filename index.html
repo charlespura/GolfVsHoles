@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golf vs Holes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-panel" aria-label="Mini golf game">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Golf vs Holes</p>
+          <h1>Angle Shot Playground</h1>
+        </div>
+        <div class="stats" aria-label="Game stats">
+          <div class="stat">
+            <span>Hole</span>
+            <strong id="holeNumber">1</strong>
+          </div>
+          <div class="stat">
+            <span>Shots</span>
+            <strong id="shotCount">0</strong>
+          </div>
+          <div class="stat">
+            <span>Best</span>
+            <strong id="bestScore">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="1100" height="680" aria-label="Mini golf course"></canvas>
+        <div class="floating-tip" id="floatingTip">Drag in any angle. The game finds an easy route to the cup.</div>
+      </div>
+
+      <div class="controls">
+        <button id="resetShot" type="button" title="Place the ball back at the tee">
+          <span aria-hidden="true">↺</span>
+          Reset Ball
+        </button>
+        <button id="nextCourse" type="button" title="Load another course">
+          <span aria-hidden="true">⛳</span>
+          New Hole
+        </button>
+        <label class="toggle">
+          <input id="guideToggle" type="checkbox" checked>
+          <span>Shot guide</span>
+        </label>
+        <label class="range">
+          <span>Friction</span>
+          <input id="frictionSlider" type="range" min="0.970" max="0.992" step="0.001" value="0.984">
+        </label>
+      </div>
+    </section>
+
+    <aside class="side-panel" aria-label="Shot details">
+      <div class="player-card">
+        <div class="avatar" aria-hidden="true">
+          <div class="cap"></div>
+          <div class="head"></div>
+          <div class="body"></div>
+          <div class="club"></div>
+        </div>
+        <div>
+          <h2>Player Control</h2>
+          <p>Drag in any direction and the ball will calculate a clean route around obstacles into the cup.</p>
+        </div>
+      </div>
+
+      <div class="meter-box">
+        <div class="meter-label">
+          <span>Power</span>
+          <strong id="powerText">0%</strong>
+        </div>
+        <div class="power-track">
+          <div id="powerFill"></div>
+        </div>
+      </div>
+
+      <div class="readout">
+        <div>
+          <span>Angle</span>
+          <strong id="angleText">--</strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <strong id="statusText">Ready</strong>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div><i class="swatch fairway"></i> Fairway</div>
+        <div><i class="swatch wall"></i> Bounce wall</div>
+        <div><i class="swatch sand"></i> Sand slows the ball</div>
+        <div><i class="swatch water"></i> Water resets the shot</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
